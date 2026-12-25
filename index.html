@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stillora — Calm in 60 seconds</title>
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --surface: #ffffff;
+      --text: #1c2220;
+      --muted: #66736e;
+      --accent: #3d7a6c;
+      --accent-soft: rgba(61, 122, 108, 0.14);
+      --border: #e5eae7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(28, 34, 32, 0.05);
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 36px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .orb-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      transform: scale(0.75);
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .orb {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #579b8b, var(--accent));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px rgba(61, 122, 108, 0.28);
+      transform: scale(0.85);
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .phase {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .countdown {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stats strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="brand">Stillora</div>
+    <h1>A little more peace</h1>
+    <p class="subtitle">Follow the circle. Slow down your nervous system.</p>
+
+    <div class="modes" role="tablist" aria-label="Breathing patterns">
+      <button class="mode-btn active" data-mode="box">Box 4-4-4-4</button>
+      <button class="mode-btn" data-mode="relax">4-7-8 Relax</button>
+      <button class="mode-btn" data-mode="coherent">5-5 Calm</button>
+    </div>
+
+    <div class="orb-wrap">
+      <div class="orb-ring" id="ring"></div>
+      <div class="orb" id="orb">
+        <div class="phase" id="phase">Ready</div>
+        <div class="countdown" id="countdown">Press Start</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-primary" id="toggleBtn">Start session</button>
+      <button class="btn-secondary" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="stats">
+      <span>Completed cycles: <strong id="cycles">0</strong></span>
+      <span>Session time: <strong id="elapsed">0:00</strong></span>
+    </div>
+  </main>
+
+  <script>
+    const PATTERNS = {
+      box: [
+        { label: "Inhale", sec: 4, scale: 1.15, ring: 1.2 },
+        { label: "Hold", sec: 4, scale: 1.15, ring: 1.2 },
+        { label: "Exhale", sec: 4, scale: 0.85, ring: 0.75 },
+        { label: "Hold", sec: 4, scale: 0.85, ring: 0.75 }
+      ],
+      relax: [
+        { label: "Inhale", sec: 4, scale: 1.15, ring: 1.2 },
+        { label: "Hold", sec: 7, scale: 1.15, ring: 1.2 },
+        { label: "Exhale", sec: 8, scale: 0.85, ring: 0.75 }
+      ],
+      coherent: [
+        { label: "Inhale", sec: 5, scale: 1.15, ring: 1.2 },
+        { label: "Exhale", sec: 5, scale: 0.85, ring: 0.75 }
+      ]
+    };
+
+    let currentMode = "box";
+    let running = false;
+    let stepIndex = 0;
+    let secondsLeft = 0;
+    let cycles = 0;
+    let totalSeconds = 0;
+    let timer = null;
+
+    const orb = document.getElementById("orb");
+    const ring = document.getElementById("ring");
+    const phaseEl = document.getElementById("phase");
+    const countdownEl = document.getElementById("countdown");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const cyclesEl = document.getElementById("cycles");
+    const elapsedEl = document.getElementById("elapsed");
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return `${m}:${sec.toString().padStart(2, "0")}`;
+    }
+
+    function applyStep() {
+      const step = PATTERNS[currentMode][stepIndex];
+      secondsLeft = step.sec;
+      phaseEl.textContent = step.label;
+      countdownEl.textContent = `${secondsLeft}s`;
+      orb.style.transition = `transform ${step.sec}s cubic-bezier(0.4, 0, 0.2, 1)`;
+      ring.style.transition = `transform ${step.sec}s cubic-bezier(0.4, 0, 0.2, 1)`;
+      orb.style.transform = `scale(${step.scale})`;
+      ring.style.transform = `scale(${step.ring})`;
+    }
+
+    function tick() {
+      totalSeconds++;
+      elapsedEl.textContent = formatTime(totalSeconds);
+      secondsLeft--;
+
+      if (secondsLeft <= 0) {
+        stepIndex++;
+        if (stepIndex >= PATTERNS[currentMode].length) {
+          stepIndex = 0;
+          cycles++;
+          cyclesEl.textContent = cycles;
+        }
+        applyStep();
+      } else {
+        countdownEl.textContent = `${secondsLeft}s`;
+      }
+    }
+
+    function start() {
+      running = true;
+      toggleBtn.textContent = "Pause";
+      if (secondsLeft === 0) applyStep();
+      timer = setInterval(tick, 1000);
+    }
+
+    function pause() {
+      running = false;
+      toggleBtn.textContent = "Resume";
+      clearInterval(timer);
+    }
+
+    function reset() {
+      pause();
+      stepIndex = 0;
+      secondsLeft = 0;
+      cycles = 0;
+      totalSeconds = 0;
+      cyclesEl.textContent = "0";
+      elapsedEl.textContent = "0:00";
+      phaseEl.textContent = "Ready";
+      countdownEl.textContent = "Press Start";
+      toggleBtn.textContent = "Start session";
+      orb.style.transition = "transform 0.6s ease";
+      ring.style.transition = "transform 0.6s ease";
+      orb.style.transform = "scale(0.85)";
+      ring.style.transform = "scale(0.75)";
+    }
+
+    toggleBtn.addEventListener("click", () => (running ? pause() : start()));
+    resetBtn.addEventListener("click", reset);
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        reset();
+      });
+    });
+  </script>
+</body>
+</html>
